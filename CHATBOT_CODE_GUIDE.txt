@@ -1,0 +1,565 @@
+CHATBOT CODE GUIDE — COMPLETE FILE AND FUNCTION INVENTORY
+Workspace: c:\Users\pkonale\Downloads\PMI\MBR\Chatbot\Chatbot
+Purpose: Flow-based guide to understand the entire chatbot implementation.
+
+================================================================================
+1. END-TO-END RUNTIME FLOW
+================================================================================
+
+[1] Deployment receives POST /invocations in agui_server_aws.py.
+[2] invocations() extracts the JWT and thread ID, adds them to RunAgentInput.state,
+    and creates a fresh LangGraphAgent.
+[3] LangGraphAgent calls the compiled graph from agui/graph_wrapper.py.
+[4] parse_messages_node extracts the latest human question and Excel file list.
+[5] context_enrichment_node retrieves and merges relevant prior conversation context.
+[6] normalize_query_node converts abbreviations and synonyms to canonical terms.
+[7] domain_validation_node identifies greetings, relevant queries, or rejected queries.
+[8] intent_node creates a structured analysis specification.
+[9] mapping_node finds likely Excel files and sheets from the catalog.
+[10] sheet_selector_node validates and confidence-scores the selected sources.
+[11] structure_analyzer_node loads workbook structure/profile JSON from S3.
+[12] async_query_context_builder_node builds filters, measures, formulas, and source context.
+[13] The context-builder router chooses:
+     - parallel_executor for independent, multi-source queries
+     - code_generator -> code_executor for single-source or cross-file queries
+[14] narrative_explainer_node converts execution output to a business narrative.
+[15] context_storage_node stores the latest question/answer in AgentCore Memory.
+[16] format_response_node returns the final AIMessage and the server streams AG-UI SSE events.
+
+================================================================================
+2. REQUEST-LEVEL ENTRY POINTS
+================================================================================
+
+agui_server_aws.py
+Purpose: FastAPI/AgentCore AG-UI server.
+
+- _model_to_dict(value): Converts Pydantic/model objects into dictionaries.
+- _get_event_type(event): Normalizes event types supplied by SDKs or dictionaries.
+- _sanitize_snapshot(snapshot): Removes oversized or private fields from AG-UI state snapshots.
+- _sanitize_messages(messages): Keeps the latest six compact, safe chat messages.
+- _filter_stream_event(event): Filters unsupported events and sanitizes snapshots/messages.
+- get_graph(): Lazily builds and caches the compiled LangGraph graph.
+- create_agent(): Creates a fresh LangGraphAgent for each request.
+- startup_event(): Preloads the graph during startup and checks checkpoint configuration.
+- shutdown_event(): Releases checkpointer resources.
+- ping(): GET /ping health endpoint.
+- invocations(input_data, request): POST /invocations main request handler. Extracts JWT,
+  injects state, runs LangGraph, and converts events to SSE.
+- test_jwt(request): GET /test-jwt diagnostics for JWT extraction and month lookup.
+- root(): GET / basic service status.
+- __main__ body: Starts Uvicorn on host 0.0.0.0, port 8080.
+
+test_local_server.py
+Purpose: Manual local integration client.
+
+- test_query(query, jwt_token): Sends a query to /invocations with an optional JWT,
+  parses SSE/AG-UI events, and prints text/state updates.
+
+langgraph.json
+Purpose: Declares the LangGraph/AgentCore deployment, routes, resources, interrupts,
+checkpointer settings, environment variables, S3/Bedrock permissions, and session storage.
+
+================================================================================
+3. AG-UI GRAPH AND STATE
+================================================================================
+
+agui/__init__.py
+Purpose: Marks agui as a Python package.
+
+agui/state.py
+Purpose: Defines the complete runtime state passed through the LangGraph nodes.
+
+- AGUIExcelState (TypedDict): Chat messages plus JWT, country, query, Excel files, selected
+  sources, sheet structures, matched filters, measures, formula context, generated code,
+  execution output, narrative answer, confidence, retries, memory-session ID, and tracing.
+  - Messages use the add_messages reducer.
+  - JWT and country use custom reducers that preserve an existing value instead of replacing
+    it with None.
+
+agui/graph_wrapper.py
+Purpose: Constructs the executable flattened LangGraph and adapts state between nodes.
+
+- _normalize_backend_name(): Normalizes and validates checkpoint backend names.
+- _durable_runtime_error(): Builds an error for missing durable checkpoint configuration.
+- _get_postgres_checkpointer(): Initializes a shared asynchronous PostgreSQL saver.
+- get_checkpointer(): Returns the configured checkpointer; current implementation returns None.
+- close_checkpointer(): Clears and closes the shared checkpointer.
+- parse_messages_node(state): Reads the latest human message, discovers default Excel files,
+  creates a memory session ID, and sets query/question/JWT/country state.
+- format_response_node(state): Converts final_answer or rejected/greeting answer into AIMessage.
+- send_progress(state, message): Creates a progress update for AG-UI state streaming.
+- sheet_selector_wrapper(state): Copies validated sheet selections into top-level selected_sources.
+- _normalize_followup_answers(raw_response, questions): Normalizes legacy follow-up answer payloads.
+- build_agui_graph(): Creates StateGraph, registers every node, defines routing, adds MemorySaver,
+  and returns a compiled graph.
+
+Nested functions inside build_agui_graph():
+- intent_wrapper: Runs intent logic and preserves JWT/country/state.
+- selector_wrapper: Applies the 80-percent confidence filter, resolves file paths, and normalizes
+  selected sources.
+- normalize_query_wrapper: Runs query normalization and preserves JWT/country.
+- domain_validation_wrapper: Runs domain validation and merges the result into state.
+- mapping_wrapper: Runs file/sheet mapping and merges the result into state.
+- route_after_domain_validation: Sends greetings/rejections to format_response; sends relevant
+  questions to intent.
+- route_after_sheet_selector: Sends no-source responses to format_response; otherwise loads structures.
+- route_after_context_builder: Chooses parallel_executor for independent sources or code_generator
+  for sequential/cross-file analysis.
+
+================================================================================
+4. CORE PIPELINE STATE AND CONFIGURATION
+================================================================================
+
+models/__init__.py
+Purpose: Marks models as a Python package.
+
+models/state.py
+Purpose: Defines Pydantic output models and TypedDict pipeline state models.
+
+- SheetSelectionResponse: Selected sheet and reasoning.
+- TableInfo: Table name, boundaries, headers, and detected dimensions.
+- HierarchyInfo: Description of vertical/horizontal/block hierarchy.
+- StructureAnalysisResponse: Tables, hierarchies, and sheet-analysis notes.
+- MatchedFilter: A user term mapped to an exact filter value.
+- MeasureColumn: A numeric measure and source column position.
+- QueryMatchResponse: Matched filters, measures, operations, and target table.
+- ExecutionResult: Generated code, success, output, error, and diagnostic information.
+- FileInfo (TypedDict): Profile and structure artifact information for a source.
+- PipelineState (TypedDict): Full data-processing state.
+- GlossaryMatch (TypedDict): Glossary term plus occurrence count.
+- StepTrace (TypedDict): Audit entry for a pipeline step.
+- SheetSelectionState (TypedDict): State for normalization, intent, mapping, and follow-up logic.
+
+core/__init__.py
+Purpose: Marks core as a Python package.
+
+core/settings.py
+Purpose: Loads environment settings and user-specific S3/formula configuration.
+
+- get_s3_paths(user_jwt_token): Retrieves profile, raw-data, formula, and catalog locations.
+- get_current_month(user_jwt_token): Retrieves month, year, country, and period metadata.
+- load_formula_file_from_s3(s3_uri): Downloads and parses a formula JSON file.
+- _normalize_filename(filename): Normalizes names before formula/file matching.
+- get_formula_files_for_sources(selected_sources, available_files): Fuzzy-matches formula files
+  to selected Excel sources.
+- Settings (Pydantic BaseSettings): Stores LiteLLM/Bedrock, AWS region, S3, model, retry, HTTP,
+  PostgreSQL, and output settings.
+  - model_post_init(): Migrates legacy setting names and converts environment values to the
+    correct types.
+
+core/user_month_settings.py
+Purpose: Calls the DynamoDB/API-Gateway-backed user-month preference service.
+
+- get_user_specific_s3_paths(user_jwt_token): Resolves country, month, profile, raw-data, glossary,
+  catalog, and formula paths for the user.
+- get_user_current_month(user_jwt_token): Gets selected period and country metadata.
+- get_available_months_for_user(user_jwt_token): Lists selectable and current reporting periods.
+- is_user_month_tracking_enabled(state): Returns whether month tracking is enabled in state.
+
+core/timing.py
+Purpose: Measures pipeline timing.
+
+- start_pipeline(): Starts pipeline timing.
+- pipeline_elapsed(): Returns elapsed seconds since pipeline start.
+- timed(label): Context manager that logs a block and adds elapsed time to totals.
+- print_summary(): Prints total timing, per-stage timing, and percentages.
+
+core/structured_logging.py
+Purpose: Provides consistent application logging.
+
+- get_logger(name): Creates or retrieves a timestamp/level/name-formatted logger.
+
+================================================================================
+5. LLM CLIENT
+================================================================================
+
+claude_setup/__init__.py
+Purpose: Marks claude_setup as a Python package.
+
+claude_setup/llm.py
+Purpose: Adapts LiteLLM/Bedrock HTTP calls to LangChain-like synchronous and streaming interfaces.
+
+- CLITokenCallback (class): Callback that prints streamed tokens.
+  - on_llm_new_token(...): Prints a newly streamed token.
+- _stringify_content(content): Converts message/content objects into text.
+- _normalize_prompt(prompt): Converts strings or LangChain prompts into system/message payloads.
+- _call_bedrock(...): Synchronous Bedrock/LiteLLM Converse call.
+- _call_bedrock_stream(...): Synchronous streaming call.
+- _call_bedrock_async_stream(...): Asynchronous streaming call.
+- LLMAdapter (class): Primary model wrapper.
+  - __init__(model_name, max_tokens): Sets model and output limits.
+  - __call__(prompt): Alias for invoke().
+  - invoke(prompt): Performs one synchronous model call.
+  - stream(prompt): Yields synchronous stream chunks.
+  - astream(prompt): Yields asynchronous stream chunks.
+- get_model(): Returns/caches the standard model adapter.
+- get_fast_model(): Returns/caches the lower-latency model adapter.
+
+================================================================================
+6. SHARED HELPER MODULES
+================================================================================
+
+helpers/__init__.py
+Purpose: Marks helpers as a Python package.
+
+helpers/code_util.py
+Purpose: Extracts and validates LLM-generated Python.
+
+- extract_code(text): Removes Markdown fences and returns raw Python code.
+- is_code_complete(code): Checks compileability, bracket balance, and unfinished statements.
+
+helpers/context_util.py
+Purpose: Estimates and trims prompt context.
+
+- estimate_tokens(text): Estimates token count using approximately four characters per token.
+- trim_to_budget(sections, max_chars): Adds prompt sections in priority order until the budget is reached.
+
+helpers/query_util.py
+Purpose: Expands glossary abbreviations and terminology.
+
+- normalize_query_terms(question, user_jwt_token): Loads the glossary and replaces glossary
+  abbreviations/synonyms with canonical terms, recording matched terms and counts.
+
+helpers/fuzzy_util.py
+Purpose: Fuzzy matching for file and sheet names.
+
+- fuzzy_match_file(want, registry): Matches a requested file to the closest registry name.
+- fuzzy_match_sheet(want, sheets): Matches a requested sheet to canonicalized available sheet names.
+
+helpers/sheet_util.py
+Purpose: Builds selected-sheet column summaries.
+
+- build_sheet_column_summary(profile_registry, matched_sources, max_chars): Builds compact text
+  describing selected sheet columns, types, and values.
+- build_sheet_overflow_chunks(...): Legacy overflow API; currently returns no chunks.
+- format_overflow_chunk(chunk): Legacy overflow API; returns placeholder text.
+
+helpers/s3_storage.py
+Purpose: Centralizes S3 and local file operations.
+
+- is_s3_uri(value): Detects an s3:// URI.
+- parse_s3_uri(uri): Splits URI into bucket and key.
+- build_s3_uri(bucket, key): Builds a normalized URI.
+- default_raw_s3_uri(): Builds the configured raw Excel-data URI.
+- default_output_s3_uri(): Builds the configured output URI.
+- default_support_s3_uri(filename): Builds the support-file URI.
+- get_s3_client(): Returns a boto3 S3 client.
+- source_name(value): Gets a filename or final S3 key segment.
+- source_stem(value): Gets filename without extension.
+- profile_artifact_name(source): Creates the profile JSON filename.
+- structure_artifact_name(source, sheet_name): Creates a structure JSON filename.
+- profile_artifact_uri(output_uri, source): Builds a profile artifact URI.
+- structure_artifact_uri(output_uri, source, sheet_name): Builds a structure artifact URI.
+- _list_keys(bucket, prefix): Paginates S3 object keys.
+- list_keys_for_uri(bucket_or_uri, prefix): Lists keys matching an URI/prefix.
+- list_s3_uris(bucket, prefix): Converts keys to s3:// URIs.
+- read_s3_bytes(uri): Downloads S3 bytes.
+- s3_object_exists(uri): Uses HEAD to check whether an object exists.
+- read_text(uri, encoding): Reads S3 or local text.
+- read_json(uri): Reads and parses JSON.
+- write_s3_bytes(bucket, key, data): Uploads bytes to S3.
+- write_text(uri, text): Writes text to S3 or local storage.
+- write_json(uri, value): Writes formatted JSON.
+- append_text(uri, text): Appends text to S3/local storage.
+- excel_bytes_buffer(uri): Loads Excel bytes into BytesIO.
+- compute_source_hash(uri): Calculates an MD5 hash of a source file.
+- stage_s3_objects(uris, local_dir): Downloads matching objects to a local directory.
+- upload_file_to_s3(local_path, uri): Uploads one local file.
+- upload_paths_to_prefix(local_paths, prefix): Uploads files below an S3 prefix.
+- ensure_support_file(uri, local_dir): Downloads/stages a support file if not already local.
+
+helpers/memory_manager.py
+Purpose: Stores and retrieves short-term conversation turns using Amazon AgentCore Memory.
+
+- ExcelAgentMemoryManager (class): SDK wrapper.
+  - __init__(region, memory_id): Configures the AgentCore client.
+  - get_previous_qa(session_id): Retrieves the previous user/assistant pair.
+  - store_qa(session_id, question, answer): Stores a Q+A event.
+  - clear_session(session_id): Deletes conversation events for a session.
+- get_memory_manager(region, memory_id): Returns a cached memory manager.
+
+helpers/file_registry.py
+Purpose: Discovers data sources and loads workbook, glossary, profile, and catalog metadata.
+
+- _clean_text(value): Converts values to trimmed text.
+- discover_excel_files(paths): Recursively/literal discovers Excel files from S3 or local paths.
+- build_source_key(file_path, sheet_name): Builds a file/sheet identifier.
+- parse_source_key(key): Splits a source key into file and sheet components.
+- _estimate_char_budget(file_registry): Estimates prompt character limits.
+- _build_column_value_text(...): Builds text catalogs of unique column values.
+- build_global_summary(...): Summaries the available files and columns for prompt context.
+- build_overflow_chunks(...): Builds overflow chunks for legacy prompts.
+- format_overflow_chunk(chunk): Formats an overflow chunk.
+- _canonical_name(value): Canonicalizes a source or sheet name.
+- get_file_path_by_name(...): Resolves a catalog filename to a concrete file path.
+- load_glossary_index(user_jwt_token): Loads and indexes the user-specific glossary.
+- clear_profile_registry_cache(): Clears cached profile registry data.
+- _filter_column_profiles(column_profiles): Removes unusable or oversized profiles.
+- load_profile_registry(...): Loads per-column/profile metadata for each workbook.
+- prioritize_data_sources(...): Prioritizes raw data over aggregate or summary sources.
+- extract_file_linkages(catalog_rows): Detects relationships between catalog files/sheets.
+- load_enhanced_csv_catalog(user_jwt_token): Loads the enhanced MBR source catalog.
+- compressed_csv_catalog(catalog_rows, data_files): Creates compact catalog text for LLM prompts.
+
+helpers/llm_util.py
+Purpose: Standardizes JSON model calls and parsing across nodes.
+
+- _friendly_llm_error(error): Converts provider errors to useful application text.
+- _clean_text(value): Cleans model response text.
+- parse_llm_json(text): Extracts and parses JSON from raw/prose/fenced model output.
+- invoke_json(...): Synchronous standard-model JSON call with retry.
+- invoke_json_async(...): Asynchronous standard-model JSON call with retry.
+- invoke_json_fast(...): Synchronous fast-model JSON call with retry.
+- invoke_json_fast_async(...): Asynchronous fast-model JSON call with retry.
+
+================================================================================
+7. PROCESSING NODES IN EXECUTION ORDER
+================================================================================
+
+nodes/__init__.py
+Purpose: Marks nodes as a Python package.
+
+nodes/node2.py
+Purpose: Implements normalization, domain/intent/mapping logic and standalone graph utilities.
+
+- _clean_text(value): Converts values to safe compact text.
+- _trace(state, step, reason, detail): Appends a step audit entry to state.
+- normalize_query_node(state): Runs glossary normalization and updates the query plus matched terms.
+- domain_validation_node(state): Classifies the question as greeting, relevant, or rejected.
+- intent_node(state): Loads month/country and creates metrics, dimensions, time period, and intent.
+- intent_refinement_node(state): Improves intent after a follow-up or ambiguity.
+- mapping_node(state): Maps normalized query and intent to Excel files/sheets using the catalog.
+- _default_user_answer_provider(questions): Default follow-up provider placeholder.
+- user_followup_node(state): Handles legacy follow-up/HITL data.
+- overflow_check_node(state): Legacy overflow routing; returns no active overflow in the main graph.
+- sheet_selector_node(state): Validates fuzzy source matches and chooses ranked source selections.
+- route_after_mapping(state): Routes the legacy standalone graph after mapping.
+- route_after_domain_validation(state): Routes the legacy standalone graph after validation.
+- route_after_user_followup(state): Routes legacy follow-up answers.
+- _build_graph(): Builds the standalone node2 prototype graph.
+- format_routing_table(...): Formats graph routing tables for diagnostics.
+- to_sheet_selector_output(result_state): Converts full pipeline state into sheet-selection output.
+- run_query(...): Runs the standalone query prototype.
+- sheet_selection_prototype_node(state): Executes the standalone sheet-selection prototype.
+
+nodes/context_enricher.py
+Purpose: Uses prior AgentCore conversation data to understand follow-up questions.
+
+- context_enrichment_node(state): Retrieves prior Q+A, checks relevance, and optionally merges
+  the latest query with prior context.
+- _check_relatedness(previous_qa, new_query): Uses the fast model to decide whether the query
+  continues the prior conversation.
+- _merge_contexts(previous_qa, new_query): Uses the main model to construct one context-enriched
+  natural-language question.
+
+nodes/context_storage.py
+Purpose: Stores the completed exchange in AgentCore Memory.
+
+- context_storage_node(state): Stores original question plus final_answer under memory_session_id.
+
+nodes/structure_analyzer.py
+Purpose: Loads and normalizes workbook structure metadata for selected sources.
+
+- _canonical_name(value): Canonicalizes filenames/sheet names.
+- _match_registry_file(file_name, file_registry): Fuzzy-matches a selected file to the registry.
+- _match_sheet_name(sheet_name, sheet_map): Fuzzy-matches a requested sheet name.
+- _normalize_selected_sources(state, file_registry): Ensures selected source paths and sheet names
+  are concrete and valid.
+- _load_single_sheet_structure(s3_uri, profile_registry, source, sheet_name, output_dir,
+  retry_count): Loads structure/profile data for one sheet and validates source hashes.
+- structure_analyzer_node(state): Loads profile and structure artifacts for all selected sheets,
+  concurrently when possible, and writes normalized source data to state.
+
+nodes/query_context_builder.py
+Purpose: Synchronous/fallback source-context builder.
+
+- _load_business_formulas_for_sources(selected_sources, country, jwt): Loads formulas applicable
+  to selected Excel files.
+- _format_business_formulas_full(loaded_formulas): Formats formulas for country/prompt context.
+- _format_item(item, indent): Formats nested formula JSON structures.
+- _assess_context_confidence(...): Estimates confidence from matched filters, measures, and source
+  structure completeness.
+- _build_source_context(...): Uses profile/catalog data and an LLM to build one source context.
+- _build_focused_context(...): Builds a compact context containing only relevant sections.
+- query_context_builder_node(state): Main synchronous context-building implementation.
+
+nodes/async_query_context_builder.py
+Purpose: Active concurrent source-context builder.
+
+- _call_llm_async(...): Calls the primary model asynchronously for context matching.
+- _call_llm_async_stream(...): Streams a primary-model response asynchronously.
+- _build_source_context_async(...): Builds context for one source.
+- _build_all_contexts_async(...): Builds all source contexts concurrently using a shared HTTPX pool.
+- _detect_cross_file_with_llm(...): Determines whether sources require joins, comparisons,
+  aggregation, or can remain independent.
+- async_query_context_builder_node(state): Loads formulas, runs source contexts in parallel,
+  detects cross-file analysis, and updates matched filters/measures/target tables.
+
+nodes/code_generator.py
+Purpose: Generates one pandas-based Python script for sequential/cross-file analysis.
+
+- _canonical_name(value): Canonicalizes source filenames/sheet names.
+- _resolve_source_path(src, file_registry): Maps a source selection to a concrete S3/local path.
+- code_generator_node(state): Builds the country prompt, calls the LLM, retries incomplete output,
+  validates the Python, and stores generated_code/execution metadata.
+
+nodes/code_executor.py
+Purpose: Executes generated Python and repairs failures.
+
+- _read_excel_with_s3_support(io, *args, **kwargs): Reads local or S3-backed Excel data.
+- _wrap_code_for_execution(code): Adds safe imports, S3 helpers, output serialization, and source
+  path handling around generated code.
+- _build_diagnostic_script(sources): Builds a diagnostic script that inspects sheet names, columns,
+  dtypes, and sample rows after a failure.
+- _fix_code(original_code, error, diagnostic_output, sources, ...): Sends failure context to the
+  country-specific code-fix LLM prompt and retries for a fixed script.
+- code_executor_node(state): Writes and executes Python in a temporary subprocess, adds a timeout,
+  diagnoses failures, calls fix_code, retries, and stores success/error/output.
+
+nodes/async_parallel_executor.py
+Purpose: Executes independent source analyses concurrently.
+
+- _call_llm_async(...): Performs an asynchronous primary-model call.
+- _call_llm_async_stream(...): Performs an asynchronous primary-model stream call.
+- _generate_code_async(...): Generates complete code for one source with a context-sized prompt.
+- _execute_code_sync(code, source): Runs one source script in a subprocess and captures output/error.
+- _process_source_async(...): Generate, execute, and package the result for one source.
+- _parallel_execute_async(...): Runs all source tasks concurrently with asyncio.gather.
+- async_parallel_executor_node(state): Chooses source tasks, executes them concurrently, combines
+  successful output and partial-failure details, and updates execution state.
+
+nodes/narrative_explainer.py
+Purpose: Converts technical execution output into business narrative.
+
+- format_glossary_for_prompt(glossary): Formats glossary terms into narrative prompt context.
+- narrative_explainer_node(state): Calls the country-specific narrative prompt, generates final_answer,
+  and adds a confidence warning below 80 percent.
+
+================================================================================
+8. PROMPT RESOLUTION
+================================================================================
+
+prompts/__init__.py
+Purpose: Dynamically loads country-specific prompt modules.
+
+- get_system_prompts(country): Normalizes country name and imports the matching system-prompts module.
+- get_user_prompts(country): Normalizes country name and imports the matching user-prompts module.
+- clear_cache(): Clears cached country prompt modules.
+
+Prompts are supported for FGM, India, Thailand, and Vietnam.
+An unknown country raises ValueError.
+
+prompts/FGM/__init__.py
+prompts/India/__init__.py
+prompts/Thailand/__init__.py
+prompts/Vietnam/__init__.py
+Purpose: Mark country directories as Python packages.
+
+Each country-specific system_prompts.py provides these constants:
+- structure_analyzer_system
+- query_context_builder_system
+- code_generator_system
+- code_executor_fix_system
+- domain_validation_system
+- intent_system
+- intent_refinement_system
+- mapping_system
+- overflow_check_system
+- narrative_explainer_system
+- relatedness_check_system
+- context_merger_system
+
+Each country-specific user_prompts.py provides these functions:
+- build_domain_validation_prompt: Creates greeting/relevance JSON prompt.
+- build_intent_prompt: Creates structured intent-analysis prompt.
+- build_intent_refinement_prompt: Refines an existing intent.
+- build_mapping_prompt: Creates the workbook/sheet mapping prompt.
+- build_overflow_check_prompt: Legacy overflow follow-up prompt.
+- build_code_generation_prompt: Creates the pandas/Excel analysis code prompt.
+- build_code_regen_prompt: Creates a regenerate-from-scratch prompt.
+- build_code_fix_prompt: Creates a code-fix prompt for execution failures.
+- build_query_context_match_prompt: Creates a source/filter/measure matching prompt.
+- build_structure_analysis_prompt: Creates a sheet structure-analysis prompt.
+- build_narrative_explainer_prompt: Creates the executive narrative prompt.
+- context_merger_user: Creates the prior-query/current-query merge prompt.
+- relatedness_check_user: Creates the previous-conversation relevance prompt.
+
+================================================================================
+9. CONTAINER AND DEPLOYMENT FILES
+================================================================================
+
+Dockerfile
+- Uses a Python 3.13 ARM64 image.
+- Installs requirements and OpenTelemetry instrumentation.
+- Runs Uvicorn on port 8080 with a long keep-alive timeout.
+
+buildspec.yml
+- Configures ARM64 Docker Buildx.
+- Builds and pushes images to ECR.
+- Tags images with month-change, commit, and deployment tags.
+
+setup-ecr-codebuild.sh
+- Creates/updates ECR repositories and the CodeBuild project.
+- Configures privileged ARM64 Docker builds and GitHub source access.
+
+start_build.sh
+- Initiates an AWS/CodeBuild/ECR build workflow.
+- SECURITY NOTE: contains or may contain AWS credential fields and should be sanitized/reviewed.
+
+requirements.txt
+Purpose: Python dependencies for LangGraph, LangChain, AG-UI, FastAPI, pandas, boto3, HTTPX,
+Pydantic, PostgreSQL checkpointing, OpenTelemetry, and AgentCore.
+
+================================================================================
+10. IMPORTANT ROUTING AND STATE DECISIONS
+================================================================================
+
+Domain validation:
+- greeting or rejected -> format_response directly
+- relevant -> intent -> mapping -> sheet_selector
+
+Sheet selection:
+- no validated source -> format_response with no-source answer
+- one or more sources -> structure_analyzer
+
+Query context:
+- independent multi-source query -> async_parallel_executor
+- single-source or cross-file query -> code_generator -> code_executor
+
+Execution:
+- code_generator/code_executor uses one combined script and retry/fix logic.
+- async_parallel_executor uses one script per source, executing tasks concurrently.
+
+Narrative:
+- narrative_explainer always produces final_answer.
+- If mapping confidence is below 80%, it adds a confidence warning.
+
+Memory:
+- context_enricher reads the previous Q+A before processing.
+- context_storage writes the original question and final answer after execution.
+
+================================================================================
+11. MAJOR EXTERNAL DEPENDENCIES AND DATA STORES
+================================================================================
+
+- Amazon S3: Excel workbooks, catalogs, formulas, structures, profiles, and outputs.
+- AWS Bedrock/LiteLLM: Primary and fast LLM endpoints.
+- Amazon AgentCore Memory: Conversation memory.
+- Amazon AgentCore Runtime: Hosting and invocation transport.
+- API Gateway/DynamoDB-backed service: Country and reporting-month preferences.
+- Amazon ECR: Container registry.
+- AWS CodeBuild: ARM64 image compilation.
+- PostgreSQL: Optional/future durable LangGraph checkpoints; not active in the normal graph.
+- OpenTelemetry/CloudWatch: Tracing and metrics/logging.
+
+================================================================================
+12. KEY ARCHITECTURAL NOTES
+================================================================================
+
+- The graph is primarily request-local and uses MemorySaver. AgentCore Memory stores only recent Q+A context.
+- Durable PostgreSQL checkpointer code exists but get_checkpointer() currently returns None.
+- Follow-up/HITL routing is mostly legacy; mapping discards follow-up questions in the active graph.
+- LLM-generated Python is executed in a subprocess and should be sandboxed for production safety.
+- Some functions use synchronous wrappers around asyncio.run(); use care when calling from event loops.
+- Several source/catalog/bucket/memory-ID values are environment- or convention-dependent and partly hard-coded.
+- No comprehensive pytest suite is present; test_local_server.py is mainly a manual SSE client.

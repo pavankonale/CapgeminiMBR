@@ -1,0 +1,34 @@
+bedrock-agentcore==0.1.4
+boto3>=1.40.35
+botocore>=1.43.0
+langchain-core==1.3.2
+langchain>=1.2.0
+langchain-aws
+langchain-openai==1.2.1
+langsmith>=0.8.8
+langgraph>=1.1.10
+openpyxl==3.1.5
+pandas==3.0.2
+pydantic==2.13.3
+pydantic_settings==2.13.1
+python-dotenv==1.2.2
+typing_extensions==4.15.0
+
+# S3 file system support for pandas (enables pd.read_excel with s3:// URIs)
+fsspec>=2024.2.0
+s3fs>=2024.2.0
+
+# AG-UI Protocol Dependencies (AWS Bedrock AgentCore)
+ag-ui-langgraph>=0.0.35
+ag-ui-protocol>=0.1.15
+copilotkit>=0.1.88
+fastapi>=0.115.12
+uvicorn[standard]>=0.32.0
+langgraph-checkpoint>=2.0.0
+langgraph-checkpoint-postgres>=2.0.0
+httpx>=0.27.0
+httpx-sse>=0.4.0
+psycopg[binary,pool]>=3.2.0
+requests>=2.32.0
+sse-starlette>=2.0.0
+aws-opentelemetry-distro>=0.10.0

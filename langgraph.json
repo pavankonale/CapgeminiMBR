@@ -1,0 +1,117 @@
+{
+  "agent": {
+    "name": "excel-agent",
+    "description": "Excel data analysis agent for PMI business intelligence with AG-UI protocol",
+    "version": "1.0.0",
+    "runtime": "python",
+    "handler": "agui_server_aws:app",
+    "port": 8080,
+    "protocol": "ag-ui",
+    "endpoints": {
+      "invocations": "/invocations",
+      "health": "/ping"
+    },
+    "timeout": 300,
+    "memory": 2048,
+    "requestHeaderConfiguration": {
+      "allowedHeaders": [
+        "X-Amzn-Bedrock-AgentCore-Runtime-Custom-JWT"
+      ]
+    },
+    "environment": {
+      "EXCEL_AGENT_S3_BUCKET": "mbr-data-lake",
+      "EXCEL_AGENT_S3_RAW_PREFIX": "raw_data/India/2025/December/",
+      "EXCEL_AGENT_S3_OUTPUT_PREFIX": "analysis-output/",
+      "EXCEL_AGENT_AWS_REGION": "eu-west-1",
+      "EXCEL_AGENT_LLM_MODEL": "bedrock/us.anthropic.claude-sonnet-4-6",
+      "EXCEL_AGENT_LLM_FAST_MODEL": "bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0",
+      "EXCEL_AGENT_LLM_COMPLEX_MODEL": "bedrock/us.anthropic.claude-opus-4-6-v1"
+    },
+    "filesystem": {
+      "sessionStorage": {
+        "mountPath": "/mnt/session-data",
+        "size": "10GB"
+      }
+    },
+    "iam": {
+      "policies": [
+        {
+          "name": "S3Access",
+          "statements": [
+            {
+              "effect": "Allow",
+              "actions": [
+                "s3:GetObject",
+                "s3:ListBucket"
+              ],
+              "resources": [
+                "arn:aws:s3:::mbr-data-lake/raw_data/*",
+                "arn:aws:s3:::mbr-data-lake/metadata/*",
+                "arn:aws:s3:::mbr-data-lake"
+              ]
+            },
+            {
+              "effect": "Allow",
+              "actions": [
+                "s3:PutObject",
+                "s3:GetObject"
+              ],
+              "resources": [
+                "arn:aws:s3:::mbr-data-lake/analysis-output/*"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "BedrockInvoke",
+          "statements": [
+            {
+              "effect": "Allow",
+              "actions": [
+                "bedrock:InvokeModel",
+                "bedrock:InvokeModelWithResponseStream"
+              ],
+              "resources": [
+                "arn:aws:bedrock:*::foundation-model/anthropic.claude-*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "scaling": {
+      "minInstances": 1,
+      "maxInstances": 5,
+      "targetConcurrency": 1
+    },
+    "logging": {
+      "level": "WARNING",
+      "cloudwatch": {
+        "enabled": true,
+        "logGroup": "/aws/bedrock/agentcore/excel-agent",
+        "retentionDays": 7
+      }
+    }
+  },
+  "graph": {
+    "module": "agui.graph_wrapper",
+    "function": "build_agui_graph",
+    "checkpointer": {
+      "type": "file",
+      "config": {
+        "basePath": "/mnt/session-data/checkpoints"
+      }
+    },
+    "interrupts": {
+      "enabled": true,
+      "interruptBefore": ["user_followup_handler"]
+    }
+  },
+  "deployment": {
+    "region": "eu-west-1",
+    "vpcConfig": {
+      "subnetIds": [],
+      "securityGroupIds": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - REPOSITORY_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$IMAGE_REPO_NAME
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${COMMIT_HASH:=tillMonthchangesperscreen}
+      - echo "Repository URI is $REPOSITORY_URI"
+      - echo "Image tag is $IMAGE_TAG"
+      - echo "Setting up Docker Buildx for ARM64 cross-platform build..."
+      - docker buildx create --use --name arm64-builder --driver docker-container || true
+      - docker buildx inspect --bootstrap
+
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Building the Docker image for ARM64...
+      - docker buildx build --platform linux/arm64 --load -t $IMAGE_REPO_NAME:tillMonthchangesperscreen .
+      - docker tag $IMAGE_REPO_NAME:tillMonthchangesperscreen $REPOSITORY_URI:tillMonthchangesperscreen
+      - docker tag $IMAGE_REPO_NAME:tillMonthchangesperscreen $REPOSITORY_URI:$IMAGE_TAG
+
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker images...
+      - docker push $REPOSITORY_URI:tillMonthchangesperscreen
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - echo Pushing to excel-agent repository with special tag...
+      - EXCEL_AGENT_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/excel-agent
+      - docker tag $IMAGE_REPO_NAME:tillMonthchangesperscreen $EXCEL_AGENT_URI:improvedspeeddeployedOn29thJune
+      - docker push $EXCEL_AGENT_URI:improvedspeeddeployedOn29thJune
+      - echo Writing image definitions file...
+      - printf '[{"name":"%s","imageUri":"%s"}]' $IMAGE_REPO_NAME $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
+
+artifacts:
+  files:
+    - imagedefinitions.json
