@@ -1,0 +1,719 @@
+{
+  "id": "kpi-cc-volume-dec-2025",
+  "title": "CC Volume",
+  "subtitle": "June 2026 | Million Sticks",
+  "actual": {
+    "label": "Current Month Volume (Mio Sticks)",
+    "value": "999.02",
+    "trend": "increase",
+    "insight": "Volume performance signals robust market demand and healthy business momentum overall."
+  },
+  "target": {
+    "label": "Achievement vs Rolling Forecast",
+    "value": "100.71%",
+    "achievement_Mio": "5727.52",
+    "rf_forecast_Mio": "5687.02",
+    "status": "on_track",
+    "insight": "Near-target achievement despite a gap suggests execution is broadly on track but needs refinement."
+  },
+  "advanceIndicator": {
+    "label": "Growth vs Prior Year",
+    "value": "+12.01%",
+    "previousYearValue": "891.89",
+    "trend": "increase",
+    "insight": "Accelerating year-over-year growth confirms the business is gaining meaningful competitive traction."
+  },
+  "trendVsLast3Months": {
+    "label": "% Change vs Last 3 Months Avg",
+    "value": "+11.67%",
+    "last3MonthsAvg_Mio": "894.59",
+    "trend": "increase",
+    "insight": "Outperforming recent averages indicates momentum is building rather than plateauing or decelerating."
+  },
+  "rolling3MvsPrior3M": {
+    "label": "Rolling 3M vs Prior 3M",
+    "rolling3MAvg_Mio": "938.31",
+    "prior3MAvg_Mio": "970.86",
+    "value": "-3.35%",
+    "trend": "decrease",
+    "insight": "Declining rolling comparison reveals underlying pressure beneath the current monthly performance surge."
+  },
+  "segmentMix": {
+    "items": [
+      {
+        "segment": "Core/KS Premium",
+        "value": 206.780216,
+        "status": "on_track"
+      },
+      {
+        "segment": "KS High",
+        "value": 43.41319299999999,
+        "status": "on_track"
+      },
+      {
+        "segment": "KS High / SSL",
+        "value": 0.17753999999999998,
+        "status": "on_track"
+      },
+      {
+        "segment": "PF",
+        "value": 3.50262,
+        "status": "on_track"
+      },
+      {
+        "segment": "RF",
+        "value": 745.143344,
+        "status": "on_track"
+      }
+    ],
+    "insight": "Premium and high-tier segment dominance suggests portfolio is skewing favorably toward value-accretive products."
+  },
+  "chartData": [
+    {
+      "period": "Jul-25",
+      "value": 875.895554
+    },
+    {
+      "period": "Aug-25",
+      "value": 918.425434
+    },
+    {
+      "period": "Sep-25",
+      "value": 972.459057
+    },
+    {
+      "period": "Oct-25",
+      "value": 969.795685
+    },
+    {
+      "period": "Nov-25",
+      "value": 1013.2115859999999
+    },
+    {
+      "period": "Dec-25",
+      "value": 1071.34572423268
+    },
+    {
+      "period": "Jan-26",
+      "value": 1243.2675940000001
+    },
+    {
+      "period": "Feb-26",
+      "value": 801.4602310000001
+    },
+    {
+      "period": "Mar-26",
+      "value": 867.851919
+    },
+    {
+      "period": "Apr-26",
+      "value": 844.16979
+    },
+    {
+      "period": "May-26",
+      "value": 971.7491979999999
+    },
+    {
+      "period": "Jun-26",
+      "value": 999.0169129999999
+    }
+  ],
+  "PY_Full_Year_Trend": [
+    {
+      "month": "2025-01-01",
+      "grand_total": 858.24
+    },
+    {
+      "month": "2025-02-01",
+      "grand_total": 816.31
+    },
+    {
+      "month": "2025-03-01",
+      "grand_total": 883.82
+    },
+    {
+      "month": "2025-04-01",
+      "grand_total": 856.34
+    },
+    {
+      "month": "2025-05-01",
+      "grand_total": 876.51
+    },
+    {
+      "month": "2025-06-01",
+      "grand_total": 891.89
+    },
+    {
+      "month": "2025-07-01",
+      "grand_total": 875.9
+    },
+    {
+      "month": "2025-08-01",
+      "grand_total": 918.43
+    },
+    {
+      "month": "2025-09-01",
+      "grand_total": 972.46
+    },
+    {
+      "month": "2025-10-01",
+      "grand_total": 969.8
+    },
+    {
+      "month": "2025-11-01",
+      "grand_total": 1013.21
+    },
+    {
+      "month": "2025-12-01",
+      "grand_total": 1071.35
+    }
+  ],
+  "CY_Full_Year_Trend": [
+    {
+      "month": "2026-01-01",
+      "grand_total": 1243.27
+    },
+    {
+      "month": "2026-02-01",
+      "grand_total": 801.46
+    },
+    {
+      "month": "2026-03-01",
+      "grand_total": 867.85
+    },
+    {
+      "month": "2026-04-01",
+      "grand_total": 844.17
+    },
+    {
+      "month": "2026-05-01",
+      "grand_total": 971.75
+    },
+    {
+      "month": "2026-06-01",
+      "grand_total": 999.02
+    },
+    {
+      "month": "2026-07-01",
+      "grand_total": 0
+    },
+    {
+      "month": "2026-08-01",
+      "grand_total": 0
+    },
+    {
+      "month": "2026-09-01",
+      "grand_total": 0
+    },
+    {
+      "month": "2026-10-01",
+      "grand_total": 0
+    },
+    {
+      "month": "2026-11-01",
+      "grand_total": 0
+    },
+    {
+      "month": "2026-12-01",
+      "grand_total": 0
+    }
+  ],
+  "PY_Full_Year_Trend_YTD": [
+    {
+      "month": "2025-01-01",
+      "grand_total": 858.24
+    },
+    {
+      "month": "2025-02-01",
+      "grand_total": 1674.55
+    },
+    {
+      "month": "2025-03-01",
+      "grand_total": 2558.37
+    },
+    {
+      "month": "2025-04-01",
+      "grand_total": 3414.71
+    },
+    {
+      "month": "2025-05-01",
+      "grand_total": 4291.22
+    },
+    {
+      "month": "2025-06-01",
+      "grand_total": 5183.11
+    },
+    {
+      "month": "2025-07-01",
+      "grand_total": 6059.0
+    },
+    {
+      "month": "2025-08-01",
+      "grand_total": 6977.43
+    },
+    {
+      "month": "2025-09-01",
+      "grand_total": 7949.89
+    },
+    {
+      "month": "2025-10-01",
+      "grand_total": 8919.68
+    },
+    {
+      "month": "2025-11-01",
+      "grand_total": 9932.9
+    },
+    {
+      "month": "2025-12-01",
+      "grand_total": 11004.24
+    }
+  ],
+  "CY_Full_Year_Trend_YTD": [
+    {
+      "month": "2026-01-01",
+      "grand_total": 1243.27,
+      "growth_%_vs_PY": 44.86
+    },
+    {
+      "month": "2026-02-01",
+      "grand_total": 2044.73,
+      "growth_%_vs_PY": 22.11
+    },
+    {
+      "month": "2026-03-01",
+      "grand_total": 2912.58,
+      "growth_%_vs_PY": 13.85
+    },
+    {
+      "month": "2026-04-01",
+      "grand_total": 3756.75,
+      "growth_%_vs_PY": 10.02
+    },
+    {
+      "month": "2026-05-01",
+      "grand_total": 4728.5,
+      "growth_%_vs_PY": 10.19
+    },
+    {
+      "month": "2026-06-01",
+      "grand_total": 5727.52,
+      "growth_%_vs_PY": 10.5
+    },
+    {
+      "month": "2026-07-01",
+      "grand_total": 0,
+      "growth_%_vs_PY": null
+    },
+    {
+      "month": "2026-08-01",
+      "grand_total": 0,
+      "growth_%_vs_PY": null
+    },
+    {
+      "month": "2026-09-01",
+      "grand_total": 0,
+      "growth_%_vs_PY": null
+    },
+    {
+      "month": "2026-10-01",
+      "grand_total": 0,
+      "growth_%_vs_PY": null
+    },
+    {
+      "month": "2026-11-01",
+      "grand_total": 0,
+      "growth_%_vs_PY": null
+    },
+    {
+      "month": "2026-12-01",
+      "grand_total": 0,
+      "growth_%_vs_PY": null
+    }
+  ],
+  "RF_Monthly_Trend": [
+    {
+      "month": "2026-01-01",
+      "month_name": "Jan",
+      "rf_value": 1000.99,
+      "cy_value": 1243.27,
+      "growth_%_vs_RF": 24.2
+    },
+    {
+      "month": "2026-02-01",
+      "month_name": "Feb",
+      "rf_value": 1032.17,
+      "cy_value": 801.46,
+      "growth_%_vs_RF": -22.35
+    },
+    {
+      "month": "2026-03-01",
+      "month_name": "Mar",
+      "rf_value": 920.0,
+      "cy_value": 867.85,
+      "growth_%_vs_RF": -5.67
+    },
+    {
+      "month": "2026-04-01",
+      "month_name": "Apr",
+      "rf_value": 870.01,
+      "cy_value": 844.17,
+      "growth_%_vs_RF": -2.97
+    },
+    {
+      "month": "2026-05-01",
+      "month_name": "May",
+      "rf_value": 970.03,
+      "cy_value": 971.75,
+      "growth_%_vs_RF": 0.18
+    },
+    {
+      "month": "2026-06-01",
+      "month_name": "Jun",
+      "rf_value": 893.83,
+      "cy_value": 999.02,
+      "growth_%_vs_RF": 11.77
+    },
+    {
+      "month": "2026-07-01",
+      "month_name": "Jul",
+      "rf_value": 925.58,
+      "cy_value": 0,
+      "growth_%_vs_RF": -100.0
+    },
+    {
+      "month": "2026-08-01",
+      "month_name": "Aug",
+      "rf_value": 872.02,
+      "cy_value": 0,
+      "growth_%_vs_RF": -100.0
+    },
+    {
+      "month": "2026-09-01",
+      "month_name": "Sep",
+      "rf_value": 892.69,
+      "cy_value": 0,
+      "growth_%_vs_RF": -100.0
+    },
+    {
+      "month": "2026-10-01",
+      "month_name": "Oct",
+      "rf_value": 776.27,
+      "cy_value": 0,
+      "growth_%_vs_RF": -100.0
+    },
+    {
+      "month": "2026-11-01",
+      "month_name": "Nov",
+      "rf_value": 805.85,
+      "cy_value": 0,
+      "growth_%_vs_RF": -100.0
+    },
+    {
+      "month": "2026-12-01",
+      "month_name": "Dec",
+      "rf_value": 838.74,
+      "cy_value": 0,
+      "growth_%_vs_RF": -100.0
+    }
+  ],
+  "OB_Monthly_Trend": [
+    {
+      "month": "2026-01-01",
+      "month_name": "Jan",
+      "ob_value": 1123.45,
+      "cy_value": 1243.27,
+      "growth_%_vs_OB": 10.67
+    },
+    {
+      "month": "2026-02-01",
+      "month_name": "Feb",
+      "ob_value": 1063.71,
+      "cy_value": 801.46,
+      "growth_%_vs_OB": -24.65
+    },
+    {
+      "month": "2026-03-01",
+      "month_name": "Mar",
+      "ob_value": 1084.29,
+      "cy_value": 867.85,
+      "growth_%_vs_OB": -19.96
+    },
+    {
+      "month": "2026-04-01",
+      "month_name": "Apr",
+      "ob_value": 1079.81,
+      "cy_value": 844.17,
+      "growth_%_vs_OB": -21.82
+    },
+    {
+      "month": "2026-05-01",
+      "month_name": "May",
+      "ob_value": 1097.53,
+      "cy_value": 971.75,
+      "growth_%_vs_OB": -11.46
+    },
+    {
+      "month": "2026-06-01",
+      "month_name": "Jun",
+      "ob_value": 1121.04,
+      "cy_value": 999.02,
+      "growth_%_vs_OB": -10.88
+    },
+    {
+      "month": "2026-07-01",
+      "month_name": "Jul",
+      "ob_value": 1111.92,
+      "cy_value": 0,
+      "growth_%_vs_OB": -100.0
+    },
+    {
+      "month": "2026-08-01",
+      "month_name": "Aug",
+      "ob_value": 1161.98,
+      "cy_value": 0,
+      "growth_%_vs_OB": -100.0
+    },
+    {
+      "month": "2026-09-01",
+      "month_name": "Sep",
+      "ob_value": 1196.92,
+      "cy_value": 0,
+      "growth_%_vs_OB": -100.0
+    },
+    {
+      "month": "2026-10-01",
+      "month_name": "Oct",
+      "ob_value": 1217.13,
+      "cy_value": 0,
+      "growth_%_vs_OB": -100.0
+    },
+    {
+      "month": "2026-11-01",
+      "month_name": "Nov",
+      "ob_value": 1256.58,
+      "cy_value": 0,
+      "growth_%_vs_OB": -100.0
+    },
+    {
+      "month": "2026-12-01",
+      "month_name": "Dec",
+      "ob_value": 1190.42,
+      "cy_value": 0,
+      "growth_%_vs_OB": -100.0
+    }
+  ],
+  "RF_YTD_Trend": [
+    {
+      "month": "2026-01-01",
+      "month_name": "Jan",
+      "rf_ytd": 1000.99,
+      "cy_ytd": 1243.27,
+      "growth_%_vs_RF": 24.2
+    },
+    {
+      "month": "2026-02-01",
+      "month_name": "Feb",
+      "rf_ytd": 2033.16,
+      "cy_ytd": 2044.73,
+      "growth_%_vs_RF": 0.57
+    },
+    {
+      "month": "2026-03-01",
+      "month_name": "Mar",
+      "rf_ytd": 2953.16,
+      "cy_ytd": 2912.58,
+      "growth_%_vs_RF": -1.37
+    },
+    {
+      "month": "2026-04-01",
+      "month_name": "Apr",
+      "rf_ytd": 3823.17,
+      "cy_ytd": 3756.75,
+      "growth_%_vs_RF": -1.74
+    },
+    {
+      "month": "2026-05-01",
+      "month_name": "May",
+      "rf_ytd": 4793.19,
+      "cy_ytd": 4728.5,
+      "growth_%_vs_RF": -1.35
+    },
+    {
+      "month": "2026-06-01",
+      "month_name": "Jun",
+      "rf_ytd": 5687.02,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": 0.71
+    },
+    {
+      "month": "2026-07-01",
+      "month_name": "Jul",
+      "rf_ytd": 6612.6,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": -13.38
+    },
+    {
+      "month": "2026-08-01",
+      "month_name": "Aug",
+      "rf_ytd": 7484.62,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": -23.48
+    },
+    {
+      "month": "2026-09-01",
+      "month_name": "Sep",
+      "rf_ytd": 8377.32,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": -31.63
+    },
+    {
+      "month": "2026-10-01",
+      "month_name": "Oct",
+      "rf_ytd": 9153.59,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": -37.43
+    },
+    {
+      "month": "2026-11-01",
+      "month_name": "Nov",
+      "rf_ytd": 9959.44,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": -42.49
+    },
+    {
+      "month": "2026-12-01",
+      "month_name": "Dec",
+      "rf_ytd": 10798.18,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_RF": -46.96
+    }
+  ],
+  "OB_YTD_Trend": [
+    {
+      "month": "2026-01-01",
+      "month_name": "Jan",
+      "ob_ytd": 1123.45,
+      "cy_ytd": 1243.27,
+      "growth_%_vs_OB": 10.67
+    },
+    {
+      "month": "2026-02-01",
+      "month_name": "Feb",
+      "ob_ytd": 2187.16,
+      "cy_ytd": 2044.73,
+      "growth_%_vs_OB": -6.51
+    },
+    {
+      "month": "2026-03-01",
+      "month_name": "Mar",
+      "ob_ytd": 3271.45,
+      "cy_ytd": 2912.58,
+      "growth_%_vs_OB": -10.97
+    },
+    {
+      "month": "2026-04-01",
+      "month_name": "Apr",
+      "ob_ytd": 4351.26,
+      "cy_ytd": 3756.75,
+      "growth_%_vs_OB": -13.66
+    },
+    {
+      "month": "2026-05-01",
+      "month_name": "May",
+      "ob_ytd": 5448.78,
+      "cy_ytd": 4728.5,
+      "growth_%_vs_OB": -13.22
+    },
+    {
+      "month": "2026-06-01",
+      "month_name": "Jun",
+      "ob_ytd": 6569.82,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -12.82
+    },
+    {
+      "month": "2026-07-01",
+      "month_name": "Jul",
+      "ob_ytd": 7681.74,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -25.44
+    },
+    {
+      "month": "2026-08-01",
+      "month_name": "Aug",
+      "ob_ytd": 8843.72,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -35.24
+    },
+    {
+      "month": "2026-09-01",
+      "month_name": "Sep",
+      "ob_ytd": 10040.64,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -42.96
+    },
+    {
+      "month": "2026-10-01",
+      "month_name": "Oct",
+      "ob_ytd": 11257.77,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -49.12
+    },
+    {
+      "month": "2026-11-01",
+      "month_name": "Nov",
+      "ob_ytd": 12514.35,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -54.23
+    },
+    {
+      "month": "2026-12-01",
+      "month_name": "Dec",
+      "ob_ytd": 13704.77,
+      "cy_ytd": 5727.52,
+      "growth_%_vs_OB": -58.21
+    }
+  ],
+  "keyInsights": {
+    "monthly": {
+      "PY": [
+        "Secondary sales are tracking ahead of prior year, confirming the business is delivering solid year-over-year growth this month.",
+        "Growth momentum is visibly accelerating versus last year, signaling improving commercial execution and strengthening market demand.",
+        "Weakening rolling momentum introduces sustainability risk, warranting close watch on whether recent acceleration reflects durable gains.",
+        "Monitor whether accelerating trends hold against prior year comparatives, as tougher baselines ahead could pressure growth optics."
+      ],
+      "OB": [
+        "Current month Secondary Sales fell significantly short of Operating Budget, signaling a meaningful gap requiring immediate management attention.",
+        "Despite the budget shortfall, recent trend acceleration suggests momentum is building toward closing the gap against budget targets.",
+        "Weakening rolling momentum introduces meaningful risk to near-term budget attainment, warranting proactive intervention before the gap widens further.",
+        "Monitor whether accelerating trend sustains into next month, as continued improvement is critical to recovering against Operating Budget targets."
+      ],
+      "RF": [
+        "Secondary Sales marginally exceeded Rolling Forecast this month, confirming near-term demand sensing accuracy and planning discipline.",
+        "Accelerating recent trend suggests RF models may be understating forward demand, creating upside risk to current forecast assumptions.",
+        "Weakening rolling momentum signals potential forecast reliability concerns ahead, warranting tighter demand signal review before next RF cycle.",
+        "Monitor whether acceleration sustains or reverts, as divergence between trend and momentum will test next month's RF calibration."
+      ]
+    },
+    "ytd": {
+      "PY": [
+        "YTD Secondary Sales remain on track, with cumulative achievement reflecting steady year-to-date execution against targets.",
+        "Cumulative YTD growth versus prior year reflects moderate expansion, confirming a strengthening year-to-date trajectory overall.",
+        "Rolling momentum weakening mid-year introduces YTD risk, warranting proactive intervention to protect full-year delivery.",
+        "Accelerating recent trend partially offsets momentum concerns, signaling YTD performance is positioned for year-end recovery."
+      ],
+      "OB": [
+        "YTD Secondary Sales remain significantly below operating budget, signaling a structural gap requiring immediate strategic intervention.",
+        "Cumulative performance trajectory shows moderate year-over-year growth with accelerating recent momentum, suggesting improving operational execution.",
+        "Rolling three-month momentum is weakening, presenting a critical risk that recent acceleration may not be sustained against budget targets.",
+        "Full-year budget attainment appears increasingly challenged unless underlying demand drivers are urgently addressed and conversion rates meaningfully improved."
+      ],
+      "RF": [
+        "YTD Secondary Sales marginally exceed rolling forecast, signaling disciplined execution against plan targets.",
+        "Cumulative momentum reflects moderate YoY growth with an accelerating recent trend, reinforcing positive trajectory.",
+        "Rolling three-month momentum is weakening, presenting a near-term risk of eroding the YTD forecast advantage.",
+        "Full-year delivery remains achievable but requires immediate intervention to arrest the softening momentum trend."
+      ]
+    }
+  }
+}

@@ -1,0 +1,865 @@
+{
+  "Operating_Income": {
+    "Monthly": {
+      "Month": "June",
+      "OI_Actual": {
+        "value": "8,246.51",
+        "trend": "decrease"
+      },
+      "Growth_vs_PY": {
+        "value": "-44.82%",
+        "previousYearOI": "14,944.69",
+        "status": "negative"
+      },
+      "OI_%_of_NOR_vs_PY": {
+        "value": "-12.998pp",
+        "status": "negative"
+      }
+    },
+    "YTD": {
+      "OI_Actual": {
+        "value": "91,434.71"
+      },
+      "Growth_vs_PY": {
+        "value": "-5.50%",
+        "status": "negative"
+      },
+      "Achievement_vs_OB": {
+        "value": "96.43%",
+        "status": "at_risk"
+      }
+    },
+    "keyInsights": {
+      "monthly": {
+        "PY": [
+          "June operating income fell sharply versus prior year, driven by adverse FX and volume headwinds that demand immediate commercial attention."
+        ],
+        "OB": [
+          "Monthly profitability is tracking below budget expectations, signaling execution gaps that require targeted corrective action this period."
+        ],
+        "RF": [
+          "June income underperformed the rolling forecast, reflecting deteriorating margin conditions not fully anticipated in recent planning cycles."
+        ]
+      },
+      "ytd": {
+        "PY": [
+          "Year-to-date operating income trails prior year, with FX and volume pressures eroding gains and threatening full-year profitability targets."
+        ],
+        "OB": [
+          "YTD achievement against operating budget remains below threshold, requiring strategic intervention to close the gap before year-end."
+        ],
+        "RF": [
+          "YTD performance modestly exceeds the rolling forecast, suggesting recent operational adjustments are beginning to yield incremental improvements."
+        ]
+      }
+    }
+  },
+  "GA": {
+    "Monthly": {
+      "Month": "June",
+      "GA_Actual": {
+        "value": "-1,223.04",
+        "trend": "increase"
+      },
+      "Growth_vs_PY": {
+        "value": "+32.03%",
+        "previousYearGA": "-926.37",
+        "status": "negative"
+      },
+      "GA_%_of_NOR_vs_PY": {
+        "value": "-2.169pp",
+        "status": "negative"
+      }
+    },
+    "YTD": {
+      "GA_Actual": {
+        "value": "-6,504.60"
+      },
+      "Growth_vs_PY": {
+        "value": "+16.51%",
+        "status": "negative"
+      },
+      "Achievement_vs_OB": {
+        "value": "79.19%",
+        "status": "on_track"
+      }
+    },
+    "keyInsights": {
+      "monthly": {
+        "PY": [
+          "G&A costs surged well above prior year in June, with FX amplifying structural cost increases that compress margin efficiency significantly."
+        ],
+        "OB": [
+          "Monthly G&A spending remains well within operating budget, reflecting disciplined cost management and favorable budget headroom this period."
+        ],
+        "RF": [
+          "June G&A costs are broadly aligned with forecast expectations, indicating no material deviation from planned administrative expenditure levels."
+        ]
+      },
+      "ytd": {
+        "PY": [
+          "YTD G&A costs have escalated meaningfully versus prior year, driven by FX translation effects that inflate reported administrative expenses."
+        ],
+        "OB": [
+          "YTD G&A spending is tracking well below budget, preserving significant cost headroom that could offset pressures elsewhere in the P&L."
+        ],
+        "RF": [
+          "YTD G&A is slightly favorable to rolling forecast, confirming cost containment efforts are effectively managing administrative overhead growth."
+        ]
+      }
+    }
+  },
+  "CI": {
+    "Monthly": {
+      "Month": "June",
+      "CI_Actual": {
+        "value": "-1,268.67",
+        "trend": "increase"
+      },
+      "Growth_vs_PY": {
+        "value": "+22.67%",
+        "previousYearCI": "-1,034.21",
+        "status": "negative"
+      },
+      "CI_%_of_NOR_vs_PY": {
+        "value": "-2.017pp",
+        "status": "negative"
+      }
+    },
+    "YTD": {
+      "CI_Actual": {
+        "value": "-6,804.72"
+      },
+      "Growth_vs_PY": {
+        "value": "+21.20%",
+        "status": "negative"
+      },
+      "Achievement_vs_OB": {
+        "value": "76.20%",
+        "status": "on_track"
+      }
+    },
+    "keyInsights": {
+      "monthly": {
+        "PY": [
+          "CI costs escalated sharply versus prior year in June, with FX headwinds as the primary driver compressing net revenue contribution margins."
+        ],
+        "OB": [
+          "Monthly CI spending is tracking well below budget, indicating favorable cost discipline that provides meaningful buffer against revenue shortfalls."
+        ],
+        "RF": [
+          "June CI costs are virtually in line with rolling forecast, confirming stable cost trajectory with no unexpected investment acceleration this month."
+        ]
+      },
+      "ytd": {
+        "PY": [
+          "YTD CI costs have risen substantially versus prior year, with persistent FX headwinds inflating investment charges and pressuring margin structure."
+        ],
+        "OB": [
+          "YTD CI remains well below operating budget, creating favorable variance that management should strategically deploy or retain as contingency."
+        ],
+        "RF": [
+          "YTD CI is essentially on track with rolling forecast, demonstrating consistent investment pacing aligned with updated operational planning assumptions."
+        ]
+      }
+    }
+  },
+  "Operating_Expenses": {
+    "face_card": {
+      "current_month_OpEx_%_of_NOR": {
+        "value": "-10.44%",
+        "trend": "increase"
+      },
+      "previous_year_OpEx_%_of_NOR": {
+        "value": "-6.23%",
+        "pp_change": "-4.20pp"
+      },
+      "OpEx_RF": {
+        "value": "-2,693.27"
+      },
+      "OpEx_OB": {
+        "value": "-3,104.70"
+      },
+      "OpEx_%_of_NOR_RF": {
+        "value": "-12.93%"
+      },
+      "OpEx_%_of_NOR_OB": {
+        "value": "-8.39%"
+      },
+      "pp_Change_vs_RF": {
+        "value": "+2.50pp",
+        "status": "on_track"
+      },
+      "pp_Change_vs_OB": {
+        "value": "-2.05pp",
+        "status": "at_risk"
+      },
+      "monthly_trend": [
+        {
+          "month": 1,
+          "month_name": "2025-July",
+          "OpEx_%_of_NOR": -7.023441274181938
+        },
+        {
+          "month": 2,
+          "month_name": "2025-August",
+          "OpEx_%_of_NOR": -11.359050732949619
+        },
+        {
+          "month": 3,
+          "month_name": "2025-September",
+          "OpEx_%_of_NOR": -7.2114962774336195
+        },
+        {
+          "month": 4,
+          "month_name": "2025-October",
+          "OpEx_%_of_NOR": -4.4014938595955275
+        },
+        {
+          "month": 5,
+          "month_name": "2025-November",
+          "OpEx_%_of_NOR": -7.241699684101562
+        },
+        {
+          "month": 6,
+          "month_name": "2025-December",
+          "OpEx_%_of_NOR": -19.273498113806113
+        },
+        {
+          "month": 7,
+          "month_name": "2026-January",
+          "OpEx_%_of_NOR": -7.438235221788505
+        },
+        {
+          "month": 8,
+          "month_name": "2026-February",
+          "OpEx_%_of_NOR": -3.670879927515705
+        },
+        {
+          "month": 9,
+          "month_name": "2026-March",
+          "OpEx_%_of_NOR": -3.996910703728793
+        },
+        {
+          "month": 10,
+          "month_name": "2026-April",
+          "OpEx_%_of_NOR": -10.933114989296836
+        },
+        {
+          "month": 11,
+          "month_name": "2026-May",
+          "OpEx_%_of_NOR": -9.0580244126682
+        },
+        {
+          "month": 12,
+          "month_name": "2026-June",
+          "OpEx_%_of_NOR": -10.435367902443629
+        }
+      ]
+    },
+    "detailed_card": {
+      "pp_Change_vs_Last_3_Months": {
+        "value": "-2.44pp",
+        "status": "at_risk"
+      },
+      "YTD": {
+        "OpEx_%_of_NOR": "-6.71%",
+        "achievement_vs_RF": {
+          "value": "98.56%",
+          "pp_vs_RF": "+0.21pp",
+          "status": "on_track"
+        },
+        "achievement_vs_OB": {
+          "value": "77.12%",
+          "pp_vs_OB": "+1.35pp",
+          "status": "on_track"
+        }
+      },
+      "YTG": {
+        "OpEx_%_of_NOR": "N/A",
+        "pp_vs_RF": "-13.05%",
+        "pp_vs_OB": "-9.36%"
+      },
+      "rolling3MvsPrior3M": {
+        "label": "Rolling 3M vs Prior 3M OpEx % of NOR",
+        "rolling3MAvg_opex_pct": "-10.14%",
+        "prior3MAvg_opex_pct": "-5.04%",
+        "value": "-5.11pp",
+        "trend": "increase",
+        "insight": "Operating expense intensity has accelerated sharply in recent months, signaling cost structure deterioration that requires urgent management intervention."
+      },
+      "component_breakdown_absolute": [
+        {
+          "component": "CI",
+          "actual": "-1,268.67",
+          "previous_year": "-1,034.21",
+          "growth_%": "+22.67%"
+        },
+        {
+          "component": "G&A",
+          "actual": "-1,223.04",
+          "previous_year": "-926.37",
+          "growth_%": "+32.03%"
+        },
+        {
+          "component": "Others",
+          "actual": "-5.94",
+          "previous_year": "-2.08",
+          "growth_%": "+185.45%"
+        }
+      ],
+      "component_breakdown_%_of_NOR": [
+        {
+          "component": "CI",
+          "actual_%": "-5.30%",
+          "PY_%": "-3.28%",
+          "pp_change": "-2.02pp"
+        },
+        {
+          "component": "G&A",
+          "actual_%": "-5.11%",
+          "PY_%": "-2.94%",
+          "pp_change": "-2.17pp"
+        },
+        {
+          "component": "Others",
+          "actual_%": "-0.02%",
+          "PY_%": "-0.01%",
+          "pp_change": "-0.02pp"
+        }
+      ]
+    },
+    "keyInsights": {
+      "monthly": {
+        "PY": [
+          "June operating expenses intensified significantly versus prior year, with both CI and G&A expanding as a share of revenue, eroding margin structure."
+        ],
+        "OB": [
+          "Monthly OpEx as a percentage of revenue exceeded budget, driven by cost inflation across all components that management must address proactively."
+        ],
+        "RF": [
+          "June OpEx ratio came in favorably below rolling forecast, suggesting recent cost control measures are delivering better-than-anticipated efficiency outcomes."
+        ]
+      },
+      "ytd": {
+        "PY": [
+          "YTD operating expenses have grown materially versus prior year, reflecting structural cost increases that are progressively compressing the margin base."
+        ],
+        "OB": [
+          "YTD OpEx is tracking well below operating budget in absolute terms, preserving meaningful cost headroom despite rising expense intensity trends."
+        ],
+        "RF": [
+          "YTD OpEx is closely aligned with rolling forecast, confirming that cost trajectory remains predictable and within management's updated planning parameters."
+        ]
+      }
+    },
+    "PY_Full_Year_Trend": [
+      {
+        "month": "2025-01-01",
+        "value": -1707.334,
+        "OpEx_%_of_NOR": -4.911582346663758
+      },
+      {
+        "month": "2025-02-01",
+        "value": -1652.375,
+        "OpEx_%_of_NOR": -5.144673079630029
+      },
+      {
+        "month": "2025-03-01",
+        "value": -1705.231,
+        "OpEx_%_of_NOR": -5.723410380363246
+      },
+      {
+        "month": "2025-04-01",
+        "value": -1923.1290000000001,
+        "OpEx_%_of_NOR": -5.873071197339943
+      },
+      {
+        "month": "2025-05-01",
+        "value": -2266.4900000000002,
+        "OpEx_%_of_NOR": -7.25146946485999
+      },
+      {
+        "month": "2025-06-01",
+        "value": -1962.6589999999999,
+        "OpEx_%_of_NOR": -6.231857832563023
+      },
+      {
+        "month": "2025-07-01",
+        "value": -2238.7709999999997,
+        "OpEx_%_of_NOR": -7.023441274181938
+      },
+      {
+        "month": "2025-08-01",
+        "value": -3681.584999999999,
+        "OpEx_%_of_NOR": -11.359050732949619
+      },
+      {
+        "month": "2025-09-01",
+        "value": -2371.15,
+        "OpEx_%_of_NOR": -7.2114962774336195
+      },
+      {
+        "month": "2025-10-01",
+        "value": -1440.785,
+        "OpEx_%_of_NOR": -4.4014938595955275
+      },
+      {
+        "month": "2025-11-01",
+        "value": -2629.9259999999995,
+        "OpEx_%_of_NOR": -7.241699684101562
+      },
+      {
+        "month": "2025-12-01",
+        "value": -5589.352999999999,
+        "OpEx_%_of_NOR": -19.273498113806113
+      }
+    ],
+    "CY_Full_Year_Trend": [
+      {
+        "month": "2026-01-01",
+        "value": -2840.163,
+        "OpEx_%_of_NOR": -7.438235221788505
+      },
+      {
+        "month": "2026-02-01",
+        "value": -2465.2589999999996,
+        "OpEx_%_of_NOR": -3.670879927515705
+      },
+      {
+        "month": "2026-03-01",
+        "value": -949.4890000000001,
+        "OpEx_%_of_NOR": -3.996910703728793
+      },
+      {
+        "month": "2026-04-01",
+        "value": -2467.191,
+        "OpEx_%_of_NOR": -10.933114989296836
+      },
+      {
+        "month": "2026-05-01",
+        "value": -2143.1370000000006,
+        "OpEx_%_of_NOR": -9.0580244126682
+      },
+      {
+        "month": "2026-06-01",
+        "value": -2497.65,
+        "OpEx_%_of_NOR": -10.435367902443629
+      },
+      {
+        "month": "2026-07-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0
+      },
+      {
+        "month": "2026-08-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0
+      },
+      {
+        "month": "2026-09-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0
+      },
+      {
+        "month": "2026-10-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0
+      },
+      {
+        "month": "2026-11-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0
+      },
+      {
+        "month": "2026-12-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0
+      }
+    ],
+    "PY_Full_Year_Trend_YTD": [
+      {
+        "month": "2025-01-01",
+        "value": -1707.334,
+        "OpEx_%_of_NOR": -4.911582346663758
+      },
+      {
+        "month": "2025-02-01",
+        "value": -3359.709,
+        "OpEx_%_of_NOR": -5.023521612142256
+      },
+      {
+        "month": "2025-03-01",
+        "value": -5064.94,
+        "OpEx_%_of_NOR": -5.239221443918812
+      },
+      {
+        "month": "2025-04-01",
+        "value": -6988.0689999999995,
+        "OpEx_%_of_NOR": -5.399595273886318
+      },
+      {
+        "month": "2025-05-01",
+        "value": -9254.559,
+        "OpEx_%_of_NOR": -5.759836746685202
+      },
+      {
+        "month": "2025-06-01",
+        "value": -11217.217999999999,
+        "OpEx_%_of_NOR": -5.8371951983833466
+      },
+      {
+        "month": "2025-07-01",
+        "value": -13455.988999999998,
+        "OpEx_%_of_NOR": -6.005967774769668
+      },
+      {
+        "month": "2025-08-01",
+        "value": -17137.573999999997,
+        "OpEx_%_of_NOR": -6.682496364757169
+      },
+      {
+        "month": "2025-09-01",
+        "value": -19508.724,
+        "OpEx_%_of_NOR": -6.742612154903214
+      },
+      {
+        "month": "2025-10-01",
+        "value": -20949.509,
+        "OpEx_%_of_NOR": -6.5046686964337495
+      },
+      {
+        "month": "2025-11-01",
+        "value": -23579.434999999998,
+        "OpEx_%_of_NOR": -6.579354604425827
+      },
+      {
+        "month": "2025-12-01",
+        "value": -29168.787999999997,
+        "OpEx_%_of_NOR": -7.529655452088919
+      }
+    ],
+    "CY_Full_Year_Trend_YTD": [
+      {
+        "month": "2026-01-01",
+        "value": -2840.163,
+        "OpEx_%_of_NOR": -7.438235221788505,
+        "growth_%_vs_PY": 66.35
+      },
+      {
+        "month": "2026-02-01",
+        "value": -5305.422,
+        "OpEx_%_of_NOR": -5.0364523283499265,
+        "growth_%_vs_PY": 57.91
+      },
+      {
+        "month": "2026-03-01",
+        "value": -6254.911,
+        "OpEx_%_of_NOR": -4.845161351242471,
+        "growth_%_vs_PY": 23.49
+      },
+      {
+        "month": "2026-04-01",
+        "value": -8722.101999999999,
+        "OpEx_%_of_NOR": -5.751003844048127,
+        "growth_%_vs_PY": 24.81
+      },
+      {
+        "month": "2026-05-01",
+        "value": -10865.239,
+        "OpEx_%_of_NOR": -6.197292728446608,
+        "growth_%_vs_PY": 17.4
+      },
+      {
+        "month": "2026-06-01",
+        "value": -13362.889,
+        "OpEx_%_of_NOR": -6.706364815143889,
+        "growth_%_vs_PY": 19.13
+      },
+      {
+        "month": "2026-07-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0,
+        "growth_%_vs_PY": null
+      },
+      {
+        "month": "2026-08-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0,
+        "growth_%_vs_PY": null
+      },
+      {
+        "month": "2026-09-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0,
+        "growth_%_vs_PY": null
+      },
+      {
+        "month": "2026-10-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0,
+        "growth_%_vs_PY": null
+      },
+      {
+        "month": "2026-11-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0,
+        "growth_%_vs_PY": null
+      },
+      {
+        "month": "2026-12-01",
+        "value": 0,
+        "OpEx_%_of_NOR": 0,
+        "growth_%_vs_PY": null
+      }
+    ],
+    "RF_Full_Year_Trend": [
+      {
+        "month": "2026-01-01",
+        "value": -2840.163,
+        "OpEx_%_of_NOR_RF": -7.438235221788505
+      },
+      {
+        "month": "2026-02-01",
+        "value": -2465.2589999999996,
+        "OpEx_%_of_NOR_RF": -3.670879927515705
+      },
+      {
+        "month": "2026-03-01",
+        "value": -949.4890000000001,
+        "OpEx_%_of_NOR_RF": -3.996910703728793
+      },
+      {
+        "month": "2026-04-01",
+        "value": -2467.191,
+        "OpEx_%_of_NOR_RF": -10.933114989296836
+      },
+      {
+        "month": "2026-05-01",
+        "value": -2143.1370000000006,
+        "OpEx_%_of_NOR_RF": -9.0580244126682
+      },
+      {
+        "month": "2026-06-01",
+        "value": -2693.265841159967,
+        "OpEx_%_of_NOR_RF": -12.93312228839223
+      },
+      {
+        "month": "2026-07-01",
+        "value": -2617.135816194326,
+        "OpEx_%_of_NOR_RF": -12.829764247330496
+      },
+      {
+        "month": "2026-08-01",
+        "value": -2770.94827935222,
+        "OpEx_%_of_NOR_RF": -13.638731477134197
+      },
+      {
+        "month": "2026-09-01",
+        "value": -2842.3562688259044,
+        "OpEx_%_of_NOR_RF": -13.693266165945564
+      },
+      {
+        "month": "2026-10-01",
+        "value": -2847.5001319838,
+        "OpEx_%_of_NOR_RF": -13.526691544570573
+      },
+      {
+        "month": "2026-11-01",
+        "value": -2937.731542510116,
+        "OpEx_%_of_NOR_RF": -10.764806515543153
+      },
+      {
+        "month": "2026-12-01",
+        "value": -4041.721500404851,
+        "OpEx_%_of_NOR_RF": -14.139333961392737
+      }
+    ],
+    "RF_Full_Year_Trend_YTD": [
+      {
+        "month": "2026-01-01",
+        "value": -2840.163,
+        "OpEx_%_of_NOR_RF": -7.438235221788505
+      },
+      {
+        "month": "2026-02-01",
+        "value": -5305.422,
+        "OpEx_%_of_NOR_RF": -5.0364523283499265
+      },
+      {
+        "month": "2026-03-01",
+        "value": -6254.911,
+        "OpEx_%_of_NOR_RF": -4.845161351242471
+      },
+      {
+        "month": "2026-04-01",
+        "value": -8722.101999999999,
+        "OpEx_%_of_NOR_RF": -5.751003844048127
+      },
+      {
+        "month": "2026-05-01",
+        "value": -10865.239,
+        "OpEx_%_of_NOR_RF": -6.197292728446608
+      },
+      {
+        "month": "2026-06-01",
+        "value": -13558.504841159967,
+        "OpEx_%_of_NOR_RF": -6.9124235000392105
+      },
+      {
+        "month": "2026-07-01",
+        "value": -16175.640657354294,
+        "OpEx_%_of_NOR_RF": -7.469845759591447
+      },
+      {
+        "month": "2026-08-01",
+        "value": -18946.588936706514,
+        "OpEx_%_of_NOR_RF": -7.998978535820946
+      },
+      {
+        "month": "2026-09-01",
+        "value": -21788.94520553242,
+        "OpEx_%_of_NOR_RF": -8.457786976503119
+      },
+      {
+        "month": "2026-10-01",
+        "value": -24636.44533751622,
+        "OpEx_%_of_NOR_RF": -8.84069516241869
+      },
+      {
+        "month": "2026-11-01",
+        "value": -27574.176880026334,
+        "OpEx_%_of_NOR_RF": -9.012315966513878
+      },
+      {
+        "month": "2026-12-01",
+        "value": -31615.898380431187,
+        "OpEx_%_of_NOR_RF": -9.450388907336006
+      }
+    ],
+    "OB_Full_Year_Trend": [
+      {
+        "month": "2026-01-01",
+        "value": -2618.679758620685,
+        "OpEx_%_of_NOR_OB": -6.899403091058195
+      },
+      {
+        "month": "2026-02-01",
+        "value": -2735.737321839076,
+        "OpEx_%_of_NOR_OB": -8.153089475438408
+      },
+      {
+        "month": "2026-03-01",
+        "value": -2799.011448275857,
+        "OpEx_%_of_NOR_OB": -7.792407233042637
+      },
+      {
+        "month": "2026-04-01",
+        "value": -3092.651954022982,
+        "OpEx_%_of_NOR_OB": -8.928059016950261
+      },
+      {
+        "month": "2026-05-01",
+        "value": -2976.8516896551664,
+        "OpEx_%_of_NOR_OB": -8.25021009319404
+      },
+      {
+        "month": "2026-06-01",
+        "value": -3104.6983218390747,
+        "OpEx_%_of_NOR_OB": -8.388632928891077
+      },
+      {
+        "month": "2026-07-01",
+        "value": -3063.994482758616,
+        "OpEx_%_of_NOR_OB": -8.378479086000802
+      },
+      {
+        "month": "2026-08-01",
+        "value": -3176.514712643673,
+        "OpEx_%_of_NOR_OB": -8.350165913712338
+      },
+      {
+        "month": "2026-09-01",
+        "value": -3093.202137931029,
+        "OpEx_%_of_NOR_OB": -7.904813908640326
+      },
+      {
+        "month": "2026-10-01",
+        "value": -3205.4337701149366,
+        "OpEx_%_of_NOR_OB": -8.163076803910363
+      },
+      {
+        "month": "2026-11-01",
+        "value": -3032.173413793098,
+        "OpEx_%_of_NOR_OB": -7.453728073633129
+      },
+      {
+        "month": "2026-12-01",
+        "value": -6107.180022988498,
+        "OpEx_%_of_NOR_OB": -16.109582608571614
+      }
+    ],
+    "OB_Full_Year_Trend_YTD": [
+      {
+        "month": "2026-01-01",
+        "value": -2618.679758620685,
+        "OpEx_%_of_NOR_OB": -6.899403091058195
+      },
+      {
+        "month": "2026-02-01",
+        "value": -5354.417080459761,
+        "OpEx_%_of_NOR_OB": -7.48767172747276
+      },
+      {
+        "month": "2026-03-01",
+        "value": -8153.428528735618,
+        "OpEx_%_of_NOR_OB": -7.589561955446617
+      },
+      {
+        "month": "2026-04-01",
+        "value": -11246.0804827586,
+        "OpEx_%_of_NOR_OB": -7.915917886971922
+      },
+      {
+        "month": "2026-05-01",
+        "value": -14222.932172413766,
+        "OpEx_%_of_NOR_OB": -7.983624235171807
+      },
+      {
+        "month": "2026-06-01",
+        "value": -17327.63049425284,
+        "OpEx_%_of_NOR_OB": -8.053291183251343
+      },
+      {
+        "month": "2026-07-01",
+        "value": -20391.624977011455,
+        "OpEx_%_of_NOR_OB": -8.100532161840016
+      },
+      {
+        "month": "2026-08-01",
+        "value": -23568.13968965513,
+        "OpEx_%_of_NOR_OB": -8.133303997776597
+      },
+      {
+        "month": "2026-09-01",
+        "value": -26661.34182758616,
+        "OpEx_%_of_NOR_OB": -8.106119892832208
+      },
+      {
+        "month": "2026-10-01",
+        "value": -29866.775597701097,
+        "OpEx_%_of_NOR_OB": -8.112194656376825
+      },
+      {
+        "month": "2026-11-01",
+        "value": -32898.949011494195,
+        "OpEx_%_of_NOR_OB": -8.046678433451545
+      },
+      {
+        "month": "2026-12-01",
+        "value": -39006.12903448269,
+        "OpEx_%_of_NOR_OB": -8.73086125519673
+      }
+    ]
+  }
+}
